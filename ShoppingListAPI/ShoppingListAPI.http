@@ -1,0 +1,39 @@
+@ShoppingListAPI_HostAddress = http://localhost:5298
+
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists
+Accept: application/json
+###
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists/search?text=lapte
+Accept: application/json
+###
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+{
+  "description": "Cumpărături Revelion",
+  "date": "2026-12-19T10:00:00"
+}
+###
+# Sarcina 2 - test 409 Conflict (descriere duplicat)
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+{
+  "description": "Cumpărături Revelion",
+  "date": "2026-12-19T10:00:00"
+}
+###
+PUT {{ShoppingListAPI_HostAddress}}/api/shoplists/1
+Content-Type: application/json
+{
+  "id": 1,
+  "description": "Cumpărături weekend (modificat)",
+  "date": "2026-12-19T10:00:00"
+}
+###
+DELETE {{ShoppingListAPI_HostAddress}}/api/shoplists/1
+###
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+{
+  "description": "",
+  "date": "2026-12-19T10:00:00"
+}
