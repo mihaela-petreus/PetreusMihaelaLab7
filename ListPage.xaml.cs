@@ -1,6 +1,7 @@
 using PetreusMihaelaLab7.Data;
 using PetreusMihaelaLab7.Models;
 namespace PetreusMihaelaLab7;
+
 public partial class ListPage : ContentPage, IQueryAttributable
 {
     readonly IShopListService service;
@@ -30,6 +31,10 @@ public partial class ListPage : ContentPage, IQueryAttributable
         {
             await service.SaveShopListAsync(slist);
             await Shell.Current.GoToAsync("..");
+        }
+        catch (InvalidOperationException ex)
+        {
+            await DisplayAlertAsync("Descriere duplicată", ex.Message, "OK");
         }
         catch (HttpRequestException ex)
         {

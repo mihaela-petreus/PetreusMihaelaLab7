@@ -1,6 +1,7 @@
 ﻿using PetreusMihaelaLab7.Models;
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 
@@ -25,8 +26,24 @@ namespace PetreusMihaelaLab7.Data
             HttpResponseMessage response = slist.ID == 0
             ? await client.PostAsJsonAsync("api/shoplists", slist)
             : await client.PutAsJsonAsync($"api/shoplists/{slist.ID}", slist);
+
+            if (response.StatusCode == HttpStatusCode.Conflict)
+            {
+                var message = await response.Content.ReadAsStringAsync();
+                throw new InvalidOperationException(
+                    string.IsNullOrWhiteSpace(message)
+                        ? "Există deja o listă cu această descriere."
+                        : message.Trim('"'));
+            }
+
             response.EnsureSuccessStatusCode();
         }
+        public async Task<List<ShopList>> SearchShopListsAsync(string text)
+        {
+            var encoded = Uri.EscapeDataString(text ?? string.Empty);
+            return await client.GetFromJsonAsync<List<ShopList>>($"api/shoplists/search?text={encoded}") ?? [];
+        }
+
         // DELETE api/shoplists/{id} → 204 No Content
         public async Task DeleteShopListAsync(ShopList slist)
         {
