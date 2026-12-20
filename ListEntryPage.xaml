@@ -10,12 +10,8 @@
                      Clicked="OnShopListAddedClicked" />
     </ContentPage.ToolbarItems>
 
-    <Grid RowDefinitions="Auto,*" Margin="20" RowSpacing="10">
-        <SearchBar Placeholder="Search shopping lists..."
-                   TextChanged="OnSearchBarTextChanged" />
-
+    <Grid Margin="20">
         <CollectionView x:Name="collectionView"
-                        Grid.Row="1"
                         SelectionMode="Single"
                         SelectionChanged="OnSelectionChanged">
             <CollectionView.EmptyView>
@@ -27,12 +23,9 @@
                     <VerticalStackLayout Padding="0,8">
                         <Label Text="{Binding Description}" FontSize="18" />
                         <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
-                             FontSize="13" TextColor="Gray" />
-                        <Label Text="{Binding Budget, StringFormat='{0:N2} lei'}"
-                             FontSize="13" TextColor="Gray" />
+                               FontSize="13" TextColor="Gray" />
                     </VerticalStackLayout>
                 </DataTemplate>
-
             </CollectionView.ItemTemplate>
         </CollectionView>
     </Grid>
